@@ -1,0 +1,17 @@
+<#assign today = .now?date>
+
+<#assign dayOfMonth = today?string("d")?number>
+
+<#assign msInDay = 86400000>
+
+<#assign firstDayMillis = today?long - (dayOfMonth - 1) * msInDay>
+
+<#assign firstDay = (firstDayMillis)?number_to_date>
+
+<ul>
+<#list 0..(dayOfMonth - 1) as i>
+  <#assign currentMillis = firstDay?long + i * msInDay>
+  <#assign currentDate = (currentMillis)?number_to_date>
+  <li>${currentDate?string("yyyy-MM-dd")}</li>
+</#list>
+</ul>
